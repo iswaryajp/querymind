@@ -1,0 +1,155 @@
+[
+  {
+    "id": 1,
+    "query_type": "SELECT_SIMPLE",
+    "question": "How many customers are from Mexico?",
+    "expected_sql": "SELECT COUNT(*) AS count FROM customers WHERE country = 'Mexico'"
+  },
+  {
+    "id": 2,
+    "query_type": "SELECT_SIMPLE",
+    "question": "List products that cost more than 100 dollars",
+    "expected_sql": "SELECT id, name, price FROM products WHERE price > 100 ORDER BY price DESC"
+  },
+  {
+    "id": 3,
+    "query_type": "SELECT_SIMPLE",
+    "question": "Show me customers from Canada",
+    "expected_sql": "SELECT id, name, email FROM customers WHERE country = 'Canada'"
+  },
+  {
+    "id": 4,
+    "query_type": "SELECT_SIMPLE",
+    "question": "Which products have stock less than 10?",
+    "expected_sql": "SELECT id, name, stock FROM products WHERE stock < 10"
+  },
+  {
+    "id": 5,
+    "query_type": "SELECT_SIMPLE",
+    "question": "Show me all reviews with a 1-star rating",
+    "expected_sql": "SELECT id, product_id, customer_id, comment FROM reviews WHERE rating = 1"
+  },
+  {
+    "id": 6,
+    "query_type": "SELECT_SIMPLE",
+    "question": "List orders that are still pending",
+    "expected_sql": "SELECT id, customer_id, order_date, total_amount FROM orders WHERE status = 'pending'"
+  },
+
+  {
+    "id": 7,
+    "query_type": "SELECT_AGGREGATE",
+    "question": "What is the average product price?",
+    "expected_sql": "SELECT ROUND(AVG(price), 2) AS avg_price FROM products"
+  },
+  {
+    "id": 8,
+    "query_type": "SELECT_AGGREGATE",
+    "question": "What is the total stock across all products?",
+    "expected_sql": "SELECT SUM(stock) AS total_stock FROM products"
+  },
+  {
+    "id": 9,
+    "query_type": "SELECT_AGGREGATE",
+    "question": "What is the overall average review rating?",
+    "expected_sql": "SELECT ROUND(AVG(rating), 2) AS avg_rating FROM reviews"
+  },
+  {
+    "id": 10,
+    "query_type": "SELECT_AGGREGATE",
+    "question": "How many orders have been placed in total?",
+    "expected_sql": "SELECT COUNT(*) AS total_orders FROM orders"
+  },
+  {
+    "id": 11,
+    "query_type": "SELECT_AGGREGATE",
+    "question": "What is the cheapest product in the catalogue?",
+    "expected_sql": "SELECT id, name, price FROM products ORDER BY price ASC LIMIT 1"
+  },
+  {
+    "id": 12,
+    "query_type": "SELECT_AGGREGATE",
+    "question": "Top 3 countries by customer count",
+    "expected_sql": "SELECT country, COUNT(*) AS customers FROM customers GROUP BY country ORDER BY customers DESC LIMIT 3"
+  },
+  {
+    "id": 13,
+    "query_type": "SELECT_AGGREGATE",
+    "question": "How many orders per status?",
+    "expected_sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC"
+  },
+
+  {
+    "id": 14,
+    "query_type": "SELECT_JOIN",
+    "question": "Top 10 products by total revenue (gross sales)",
+    "expected_sql": "SELECT p.name, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue FROM order_items oi JOIN products p ON p.id = oi.product_id GROUP BY p.id ORDER BY revenue DESC LIMIT 10"
+  },
+  {
+    "id": 15,
+    "query_type": "SELECT_JOIN",
+    "question": "Which customers have ordered laptops?",
+    "expected_sql": "SELECT DISTINCT c.id, c.name FROM customers c JOIN orders o ON o.customer_id = c.id JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Laptops'"
+  },
+  {
+    "id": 16,
+    "query_type": "SELECT_JOIN",
+    "question": "Show reviews with the reviewer's name",
+    "expected_sql": "SELECT r.id, c.name AS reviewer, r.rating, r.comment FROM reviews r JOIN customers c ON c.id = r.customer_id ORDER BY r.review_date DESC"
+  },
+  {
+    "id": 17,
+    "query_type": "SELECT_JOIN",
+    "question": "List orders with the product names included",
+    "expected_sql": "SELECT o.id AS order_id, p.name AS product, oi.quantity FROM orders o JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id ORDER BY o.id"
+  },
+  {
+    "id": 18,
+    "query_type": "SELECT_JOIN",
+    "question": "Show all products in Books-related categories",
+    "expected_sql": "SELECT p.id, p.name, c.name AS category FROM products p JOIN categories c ON c.id = p.category_id JOIN categories parent ON parent.id = c.parent_id WHERE parent.name = 'Books'"
+  },
+  {
+    "id": 19,
+    "query_type": "SELECT_JOIN",
+    "question": "Average rating per category with at least 10 reviews",
+    "expected_sql": "SELECT c.name AS category, ROUND(AVG(r.rating), 2) AS avg_rating, COUNT(r.id) AS num_reviews FROM reviews r JOIN products p ON p.id = r.product_id JOIN categories c ON c.id = p.category_id GROUP BY c.id HAVING COUNT(r.id) >= 10 ORDER BY avg_rating DESC"
+  },
+
+  {
+    "id": 20,
+    "query_type": "SELECT_TEMPORAL",
+    "question": "How many orders in the last 7 days?",
+    "expected_sql": "SELECT COUNT(*) AS recent_orders FROM orders WHERE order_date >= date('now', '-7 days')"
+  },
+  {
+    "id": 21,
+    "query_type": "SELECT_TEMPORAL",
+    "question": "What is the total revenue this month so far?",
+    "expected_sql": "SELECT ROUND(SUM(total_amount), 2) AS revenue FROM orders WHERE order_date >= date('now', 'start of month')"
+  },
+  {
+    "id": 22,
+    "query_type": "SELECT_TEMPORAL",
+    "question": "How many customers signed up in the last 6 months?",
+    "expected_sql": "SELECT COUNT(*) AS new_customers FROM customers WHERE created_at >= date('now', '-6 months')"
+  },
+  {
+    "id": 23,
+    "query_type": "SELECT_TEMPORAL",
+    "question": "Reviews posted in the last 14 days",
+    "expected_sql": "SELECT id, product_id, rating, review_date FROM reviews WHERE review_date >= date('now', '-14 days') ORDER BY review_date DESC"
+  },
+  {
+    "id": 24,
+    "query_type": "SELECT_TEMPORAL",
+    "question": "Average daily order count over the past week",
+    "expected_sql": "SELECT ROUND(COUNT(*) * 1.0 / 7, 2) AS avg_daily FROM orders WHERE order_date >= date('now', '-7 days')"
+  },
+  {
+    "id": 25,
+    "query_type": "SELECT_TEMPORAL",
+    "question": "Products added in the last 60 days",
+    "expected_sql": "SELECT id, name, created_at FROM products WHERE created_at >= date('now', '-60 days') ORDER BY created_at DESC"
+  }
+]

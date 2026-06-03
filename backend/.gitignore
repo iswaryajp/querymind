@@ -1,0 +1,29 @@
+# Secrets — NEVER commit
+.env
+.env.local
+*.key
+*.pem
+
+# Python venv & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local databases & vector store
+*.db
+*.sqlite
+*.sqlite3
+data/chroma/
+data/*.db
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

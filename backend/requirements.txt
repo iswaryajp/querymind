@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+groq
+sqlglot
+chromadb
+sentence-transformers
+python-dotenv
+pydantic
+faker
