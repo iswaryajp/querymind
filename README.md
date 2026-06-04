@@ -6,6 +6,12 @@ Built for the AI Engineering Bootcamp capstone (Assignment 03 — QueryMind AI).
 
 ---
 
+## 📹 Demo
+
+▶ [Watch the 5-minute demo on LinkedIn](https://www.linkedin.com/posts/iswarya-jp_aiengineering-llm-texttosql-ugcPost-7468149619894673408-OQJU/)
+
+---
+
 ## ✨ Features
 
 - 🧠 **Natural-language → SQL** via Groq + Llama 3.3 70B (open-source model, free hosted API).
